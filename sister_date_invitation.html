@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepika — A Special Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fcfaf5;
+      --paper-alt: #f6f0e6;
+      --ink: #1e1a17;
+      --muted: #6d635b;
+      --line: #e2d8c8;
+      --terracotta: #c0604c;
+      --terracotta-dark: #a34b39;
+      --sage: #4f7363;
+      --gold: #b08948;
+      --shadow: 0 18px 50px rgba(30, 26, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(at 15% 10%, rgba(192, 96, 76, 0.07) 0px, transparent 50%),
+        radial-gradient(at 85% 90%, rgba(79, 115, 99, 0.08) 0px, transparent 50%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* layout */
+    .page {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 36px 16px 64px;
+    }
+
+    .card {
+      width: min(100%, 680px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* topbar */
+    .topbar {
+      background: var(--paper-alt);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topbar .stamp {
+      color: var(--terracotta);
+      border: 1px solid rgba(192, 96, 76, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+    }
+
+    /* content */
+    .content {
+      padding: clamp(28px, 6vw, 52px)
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(36px, 7.5vw, 56px);
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 14px 0 0;
+    }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(26px, 5.5vw, 38px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .italic {
+      font-style: italic
+    }
+
+    .subtitle-note {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: var(--muted);
+      margin: 6px 0 22px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* cat stickers */
+    .cat-sticker {
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(30, 26, 23, 0.12));
+    }
+
+    .cat-float {
+      animation: catFloat 3.4s ease-in-out infinite
+    }
+
+    .cat-bounce {
+      animation: catBounce 1.4s ease-in-out infinite
+    }
+
+    .cat-shake {
+      animation: catShake 0.6s ease-in-out infinite
+    }
+
+    @keyframes catFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1.5deg)
+      }
+
+      50% {
+        transform: translateY(-6px) rotate(1.5deg)
+      }
+    }
+
+    @keyframes catBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-5px) scale(1.03)
+      }
+    }
+
+    @keyframes catShake {
+
+      0%,
+      100% {
+        transform: rotate(-3deg)
+      }
+
+      50% {
+        transform: rotate(3deg)
+      }
+    }
+
+    /* intro with cat */
+    .with-cat {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 20px 0 28px;
+      padding: 18px 20px;
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .with-cat img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(30, 26, 23, 0.12));
+    }
+
+    .with-cat-right {
+      flex-direction: row-reverse
+    }
+
+    /* polaroid photos */
+    .photo-section {
+      margin: 28px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .photo-frame {
+      background: #fff;
+      padding: 8px 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(30, 26, 23, 0.07);
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+
+    .photo-frame:nth-child(1) {
+      transform: rotate(-1.5deg)
+    }
+
+    .photo-frame:nth-child(2) {
+      transform: rotate(0.8deg);
+      margin-top: 6px
+    }
+
+    .photo-frame:nth-child(3) {
+      transform: rotate(-0.8deg)
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-4px) rotate(0deg);
+      box-shadow: 0 14px 28px rgba(30, 26, 23, 0.12);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .photo-label {
+      padding-top: 10px;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    /* beach cat strip */
+    .beach-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .beach-strip img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      box-shadow: 0 4px 12px rgba(30, 26, 23, 0.08);
+    }
+
+    .beach-strip-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .beach-strip-text strong {
+      display: block;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* hero question box */
+    .hero-box {
+      margin: 28px 0 22px;
+      padding: 32px 26px 26px;
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-cat {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      display: block;
+      margin: -10px auto 12px;
+      filter: drop-shadow(0 6px 14px rgba(30, 26, 23, 0.12));
+    }
+
+    .hero-box .sub {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: var(--sage);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-box p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+      max-width: 460px;
+      margin: 10px auto 0;
+    }
+
+    /* detail chips */
+    .detail-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0 26px;
+      flex-wrap: wrap;
+    }
+
+    .detail-chip {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 26px 0;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* yn box */
+    .yn-box {
+      margin: 22px 0 0;
+      padding: 28px 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .yn-box .q {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .yn-box .sub-q {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .yn-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 60px;
+      align-items: center;
+      padding: 8px;
+    }
+
+    /* why box */
+    .why-box {
+      display: none;
+      margin: 20px 0 0;
+      padding: 26px 24px;
+      background: var(--paper-alt);
+      border: 1px dashed var(--terracotta);
+      border-radius: 14px;
+      text-align: center;
+      animation: fadeIn .35s ease;
+    }
+
+    .why-box p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .why-input {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      margin-bottom: 16px;
+    }
+
+    .why-input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(192, 96, 76, 0.12);
+    }
+
+    .why-yn {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 56px;
+      align-items: center;
+      padding: 8px;
+    }
+
+    /* buttons */
+    .btn-yes,
+    .why-yes {
+      background: var(--terracotta);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(192, 96, 76, 0.25);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .btn-yes:hover,
+    .why-yes:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(192, 96, 76, 0.3);
+    }
+
+    .btn-no,
+    .why-no {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: left .15s ease, top .15s ease, border-color .2s ease, color .2s ease;
+      position: static;
+    }
+
+    .btn-no:hover,
+    .why-no:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* confirmed */
+    .seal {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--paper-alt);
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--gold);
+    }
+
+    .confirmed-card {
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: left;
+    }
+
+    .confirmed-card strong {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      margin: 8px 0;
+    }
+
+    .confirmed-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .confirmed-photos .photo-frame img {
+      height: 130px
+    }
+
+    .happy-cats {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 0 0 20px;
+    }
+
+    .happy-cats img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(30, 26, 23, 0.12));
+    }
+
+    .happy-cats img:nth-child(2) {
+      width: 88px;
+      height: 88px
+    }
+
+    .quote-box {
+      margin: 20px 0;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .quote-box p.quote {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
+    .footer {
+      background: var(--paper-alt);
+      text-align: center;
+      padding: 18px 24px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      border-top: 1px solid var(--line);
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    @media(max-width:520px) {
+      .topbar {
+        padding: 12px 18px;
+        font-size: 10px
+      }
+
+      .content {
+        padding: 24px 18px
+      }
+
+      .photo-section,
+      .confirmed-photos {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .with-cat,
+      .with-cat-right {
+        flex-direction: column;
+        text-align: center
+      }
+
+      .with-cat img {
+        width: 76px;
+        height: 76px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="page">
+    <main class="card">
+
+      <header class="topbar">
+        <span>A Special Invitation</span>
+        <span class="stamp">No. 001</span>
+        <span>Swarna → Deepika</span>
+      </header>
+
+      <!-- ══ HOME ══ -->
+      <section class="content" id="home">
+
+        <div class="eyebrow">Oru special invitation for my special girl</div>
+        <h1 class="italic">Hellooo madam,<br>naa unga long distance sister pesuran</h1>
+        <p class="subtitle-note">(probably 1 or 2 km away, but still counts)</p>
+
+        <div class="with-cat">
+          <img src="selfie cat.png" class="cat-float" alt="selfie cat" onerror="this.style.display='none'">
+          <p class="lead">Unaku therinjadhu dha — nee, naan, Pavi veliya porom. So adhuku oru formal invitation from my
+            side. These efforts are only for my home girls.</p>
+        </div>
+
+        <!-- PHOTOS -->
+        <div class="photo-section">
+          <div class="photo-frame">
+            <img src="deepi1.jpeg" alt="Us together"
+              onerror="this.parentElement.style.background='#efe7da';this.style.display='none'">
+            <div class="photo-label">Us</div>
+          </div>
+          <div class="photo-frame">
+            <img src="deepi2.jpeg" alt="Sisters"
+              onerror="this.parentElement.style.background='#efe7da';this.style.display='none'">
+            <div class="photo-label">Sisters</div>
+          </div>
+          <div class="photo-frame">
+            <img src="old beach.jpeg" alt="Old memories"
+              onerror="this.parentElement.style.background='#efe7da';this.style.display='none'">
+            <div class="photo-label">Memories</div>
+          </div>
+        </div>
+
+        <!-- beach cat -->
+        <div class="beach-strip">
+          <img src="beach cat 1.jpg" class="cat-float" alt="beach cat" onerror="this.style.display='none'">
+          <div class="beach-strip-text">
+            <strong>Beach vibes loading...</strong>
+            namma poganum!
+          </div>
+        </div>
+
+        <!-- hero question box -->
+        <div class="hero-box">
+          <img src="date asking cat.png" class="hero-cat cat-bounce" alt="date asking cat"
+            onerror="this.style.display='none'">
+          <div class="sub">Oru question dha</div>
+          <h2 class="italic">Beach date polam variya?</h2>
+          <p>Avalodhanga — nama 3 perum polam, photo edhupom, konjam enjoy panitu indha year la nadandha ellathaiyum
+            marandhutu enjoy panuvom. Enna solra?</p>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-chip">Cat approved</span>
+          <span class="detail-chip">Beach &amp; sunrise</span>
+          <span class="detail-chip">Photos &amp; snacks</span>
+          <span class="detail-chip">Just us</span>
+        </div>
+
+        <div class="divider">RSVP</div>
+
+        <!-- YES / NO box -->
+        <div class="yn-box">
+          <img src="happy cat1.png" class="cat-bounce" alt="happy cat"
+            style="width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 12px;filter:drop-shadow(0 4px 10px rgba(30,26,23,0.12))"
+            onerror="this.style.display='none'">
+          <div class="q">"Varingala madam?"</div>
+          <div class="sub-q">Date fixed aayiduchu, Swarna is waiting. Just say the word.</div>
+          <div class="yn-buttons" id="ynButtons">
+            <button class="btn-yes" onclick="goYes()">Aama, varuven!</button>
+            <button class="btn-no" id="noBtn1" onmouseenter="jumpNo('noBtn1','ynButtons')"
+              onclick="goNo()">Illai...</button>
+          </div>
+        </div>
+
+        <!-- WHY BOX -->
+        <div class="why-box" id="whyBox">
+          <img src="cry cat.png" class="cat-shake" alt="cry cat"
+            style="width:84px;height:84px;object-fit:contain;display:block;margin:0 auto 12px;filter:drop-shadow(0 4px 10px rgba(30,26,23,0.12))"
+            onerror="this.style.display='none'">
+          <p><strong style="color:var(--ink)">Enna achu thala?</strong><br>
+            Nee dhana Thursday polam nu plan panna...<br>
+            Last day of the year, ghost pannadha leyy.<br>
+            <span style="font-style:italic;font-size:13px">(sollu... or just say yes)</span>
+          </p>
+          <input class="why-input" id="whyInput" placeholder="Enna achu... sollu" />
+          <p style="font-size:13px;color:var(--terracotta);margin-bottom:14px">Okay okay... last chance.
+            Varuviya?<br><span style="font-size:12px;color:var(--muted);font-style:italic">(Still no unnala touch panna
+              mudiyadhu, 90% you can't)</span></p>
+          <div class="why-yn" id="whyYnButtons">
+            <button class="why-yes" onclick="goYes()">Seri, varuven</button>
+            <button class="why-no" id="noBtn2" onmouseenter="jumpNo('noBtn2','whyYnButtons')" onclick="goNo2()">Still
+              no</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ══ CONFIRMED ══ -->
+      <section class="content hidden" id="accepted">
+        <div style="text-align:center;padding:12px 0">
+
+          <div class="happy-cats">
+            <img src="happy cat1.png" class="cat-bounce" alt="happy cat 1" onerror="this.style.display='none'">
+            <img src="happy cat2.png" class="cat-float" alt="happy cat 2" onerror="this.style.display='none'">
+            <img src="happy cat1.png" class="cat-bounce" alt="happy cat 1" style="animation-delay:.4s"
+              onerror="this.style.display='none'">
+          </div>
+
+          <div class="seal">D + S</div>
+          <div class="eyebrow">Date Fixed — We're Ready</div>
+          <h2 class="italic" style="margin-top:8px">It's a date, Deepika!</h2>
+          <p class="lead" style="margin:0 auto;max-width:440px">Officially sealed with sisterly love and cat blessings.
+            Swarna is already SO excited.</p>
+
+          <div class="confirmed-photos">
+            <div class="photo-frame">
+              <img src="deepi1.jpeg" alt="Us"
+                onerror="this.parentElement.style.background='#efe7da';this.style.display='none'">
+              <div class="photo-label">Us</div>
+            </div>
+            <div class="photo-frame">
+              <img src="deepi2.jpeg" alt="Sisters"
+                onerror="this.parentElement.style.background='#efe7da';this.style.display='none'">
+              <div class="photo-label">Sisters</div>
+            </div>
+            <div class="photo-frame">
+              <img src="old beach.jpeg" alt="Memories"
+                onerror="this.parentElement.style.background='#efe7da';this.style.display='none'">
+              <div class="photo-label">Memories</div>
+            </div>
+          </div>
+
+          <div class="with-cat with-cat-right" style="align-items:center">
+            <img src="selfie cat.png" class="cat-float" alt="selfie cat" onerror="this.style.display='none'">
+            <div class="confirmed-card" style="flex:1">
+              <div class="eyebrow">Date — Fixed &amp; Approved</div>
+              <strong>We are ready to take off</strong>
+              <div style="font-size:13.5px;color:var(--muted);line-height:1.7">Sunrise → Breakfast → Mystery Surprise →
+                Dessert → Unplanned magic</div>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <p class="quote">"Oru naal. Rendu sisters. Lifetime of memories."</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:10px">P.S. Cancellation policy illai. Swarna already
+              has plans to spoil you.</p>
+          </div>
+
+          <button class="btn-yes" onclick="show('home')" style="margin-top:8px">Mela irundhu padikanum</button>
+        </div>
+      </section>
+
+      <!-- ══ FINAL NO ══ -->
+      <section class="content hidden" id="finalNo">
+        <div style="text-align:center;padding:12px 0">
+
+          <img src="cry hard cat.png" class="cat-shake" alt="cry hard cat"
+            style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 16px;filter:drop-shadow(0 6px 14px rgba(30,26,23,0.12))"
+            onerror="this.style.display='none'">
+
+          <div class="eyebrow">Swarna is devastated...</div>
+          <h2 class="italic" style="margin:12px 0">seri... podi loosu</h2>
+          <p class="lead" style="margin:0 auto;max-width:400px">
+            Seri thala apo naa office dha poganum, na en work ah pakuran.<br><br>
+            <span style="font-style:italic;color:var(--terracotta)">No pressure. Totally fine. (It's not fine.)</span>
+          </p>
+
+          <img src="cry cat.png" class="cat-float" alt="cry cat"
+            style="width:76px;height:76px;object-fit:contain;display:block;margin:20px auto 0;filter:drop-shadow(0 4px 10px rgba(30,26,23,0.12))"
+            onerror="this.style.display='none'">
+
+          <div class="quote-box" style="border-style:dashed">
+            <p style="font-size:13.5px;color:var(--muted);line-height:1.75">Whenever you change your mind...<br>
+              <span style="color:var(--ink);font-weight:500">Swarna will be here. Waiting. With snacks. And the
+                cats.</span>
+            </p>
+          </div>
+          <button class="btn-yes" onclick="show('home')" style="margin-top:8px">Okay fine, I changed my mind</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Made with love, a little drama &amp; lots of sisterhood<br>
+        Swarna → Deepika &nbsp;·&nbsp; Est. Forever &nbsp;·&nbsp; Cat Approved
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    function show(s) {
+      ['home', 'accepted', 'finalNo'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== s);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const SWARNA_EMAIL = 'swarnamani1981@gmail.com';
+
+    function notifySwarna(choice, reason) {
+      if (!SWARNA_EMAIL || SWARNA_EMAIL === 'YOUR_EMAIL_HERE') return;
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SWARNA_EMAIL), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Beach Date Invitation — Deepika said: ' + choice,
+          response: choice,
+          reason: reason || '(no reason given)',
+          time: new Date().toLocaleString()
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    function goYes() {
+      const reason = (document.getElementById('whyInput')?.value || '').trim();
+      notifySwarna('YES', reason);
+      launchConfetti();
+      sendNotification();
+      setTimeout(() => show('accepted'), 700);
+    }
+
+    function sendNotification() {
+      if (!('Notification' in window)) return;
+      const fire = () => {
+        new Notification('SHE SAID YES!!', {
+          body: 'Deepika is coming to the beach date!! namma plan ready',
+          icon: 'happy cat1.png',
+          badge: 'happy cat1.png'
+        });
+      };
+      if (Notification.permission === 'granted') {
+        fire();
+      } else if (Notification.permission !== 'denied') {
+        Notification.requestPermission().then(p => { if (p === 'granted') fire(); });
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.style.display = 'block';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const pieces = [];
+      const colors = ['#c0604c', '#4f7363', '#b08948', '#e2d8c8', '#1e1a17', '#d98a78'];
+      for (let i = 0; i < 140; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 200,
+          r: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: Math.random() * 3.8 + 2,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 6,
+          alpha: 1
+        });
+      }
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+          if (frame > 80) p.alpha -= 0.018;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 2.2);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 140) requestAnimationFrame(draw);
+        else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
+      }
+      draw();
+    }
+
+    function goNo() {
+      if (noHoverCount1 < 3) {
+        jumpNo('noBtn1', 'ynButtons');
+        return;
+      }
+      notifySwarna('NO (first click)', '');
+      const wb = document.getElementById('whyBox');
+      wb.style.display = 'block';
+      setTimeout(() => wb.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+    }
+
+    function goNo2() {
+      if (noHoverCount2 < 3) {
+        jumpNo('noBtn2', 'whyYnButtons');
+        return;
+      }
+      const reason = (document.getElementById('whyInput')?.value || '').trim();
+      notifySwarna('NO', reason);
+      show('finalNo');
+    }
+
+    let noHoverCount1 = 0, noHoverCount2 = 0;
+
+    function jumpNo(btnId, containerId) {
+      const isFirst = btnId === 'noBtn1';
+      if (isFirst) { noHoverCount1++; if (noHoverCount1 > 3) return; }
+      else { noHoverCount2++; if (noHoverCount2 > 3) return; }
+
+      const btn = document.getElementById(btnId);
+      const container = document.getElementById(containerId);
+      const cw = container.offsetWidth;
+      const ch = container.offsetHeight;
+      const bw = btn.offsetWidth;
+      const bh = btn.offsetHeight;
+
+      if (btn.style.position !== 'absolute') {
+        btn.style.position = 'absolute';
+        btn.style.left = ((cw - bw) / 2) + 'px';
+        btn.style.top = ((ch - bh) / 2) + 'px';
+        container.style.minHeight = (ch + 60) + 'px';
+        container.style.position = 'relative';
+      }
+
+      let nx, ny, tries = 0;
+      do {
+        nx = Math.random() * (cw - bw - 10) + 5;
+        ny = Math.random() * (Math.max(ch, bh + 40) - bh);
+        tries++;
+      } while (tries < 20 && Math.abs(nx - btn.offsetLeft) < 100 && Math.abs(ny - btn.offsetTop) < 50);
+      btn.style.left = nx + 'px';
+      btn.style.top = ny + 'px';
+    }
+  </script>
+</body>
+
+</html>
