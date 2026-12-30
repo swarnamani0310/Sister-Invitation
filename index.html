@@ -748,6 +748,9 @@
             <span style="font-style:italic;font-size:13px">(sollu... or just say yes)</span>
           </p>
           <input class="why-input" id="whyInput" placeholder="Enna achu... sollu" />
+          <div style="margin-bottom:16px">
+            <button type="button" class="btn-no" id="sendReasonBtn" onclick="sendReason()" style="padding:8px 20px;font-size:12px">Send reason</button>
+          </div>
           <p style="font-size:13px;color:var(--terracotta);margin-bottom:14px">Okay okay... last chance.
             Varuviya?<br><span style="font-size:12px;color:var(--muted);font-style:italic">(Still no unnala touch panna
               mudiyadhu, 90% you can't)</span></p>
@@ -862,7 +865,8 @@
 
     const SWARNA_EMAIL = 'swarnamani1981@gmail.com';
 
-    function notifySwarna(choice, reason) {
+    function notifySwarna(choice, reason) {http://192.168.3.75:8080
+ 
       if (!SWARNA_EMAIL || SWARNA_EMAIL === 'YOUR_EMAIL_HERE') return;
       fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SWARNA_EMAIL), {
         method: 'POST',
@@ -875,6 +879,14 @@
         }),
         keepalive: true
       }).catch(() => {});
+    }
+
+    function sendReason() {
+      const reason = (document.getElementById('whyInput')?.value || '').trim();
+      if (!reason) return;
+      notifySwarna('Reason submitted', reason);
+      const btn = document.getElementById('sendReasonBtn');
+      if (btn) { btn.textContent = 'Sent!'; setTimeout(() => { btn.textContent = 'Send reason'; }, 2000); }
     }
 
     function goYes() {
@@ -944,7 +956,7 @@
     }
 
     function goNo() {
-      if (noHoverCount1 < 3) {
+      if (noHoverCount1 < 2) {
         jumpNo('noBtn1', 'ynButtons');
         return;
       }
@@ -955,7 +967,7 @@
     }
 
     function goNo2() {
-      if (noHoverCount2 < 3) {
+      if (noHoverCount2 < 2) {
         jumpNo('noBtn2', 'whyYnButtons');
         return;
       }
@@ -968,8 +980,8 @@
 
     function jumpNo(btnId, containerId) {
       const isFirst = btnId === 'noBtn1';
-      if (isFirst) { noHoverCount1++; if (noHoverCount1 > 3) return; }
-      else { noHoverCount2++; if (noHoverCount2 > 3) return; }
+      if (isFirst) { noHoverCount1++; if (noHoverCount1 > 2) return; }
+      else { noHoverCount2++; if (noHoverCount2 > 2) return; }
 
       const btn = document.getElementById(btnId);
       const container = document.getElementById(containerId);
